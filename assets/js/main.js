@@ -26,7 +26,7 @@
   });
 
   // Reveal on scroll
-  var items = document.querySelectorAll('.reveal, .stagger');
+  var items = document.querySelectorAll('.reveal, .stagger, .timeline');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -78,7 +78,7 @@
   var fitRot = function () {
     if (!rot) return;
     var a = rot.querySelector('.rot-word.in');
-    if (a) rot.style.width = a.scrollWidth + 'px';
+    if (a) rot.style.width = (a.offsetWidth + 2) + 'px';
   };
   fitRot();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRot);
