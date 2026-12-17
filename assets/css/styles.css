@@ -906,3 +906,4 @@ html,body{overflow-x:hidden}
   .foot-contacts a > span:last-child{font-size:16px;white-space:nowrap}
 }
 @media (max-width:1180px){.foot-top .btn{order:3}}
+.seal-ring text{font-size:9.6px;letter-spacing:.08em}
