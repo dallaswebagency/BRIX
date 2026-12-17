@@ -907,3 +907,64 @@ html,body{overflow-x:hidden}
 }
 @media (max-width:1180px){.foot-top .btn{order:3}}
 .seal-ring text{font-size:9.6px;letter-spacing:.08em}
+
+/* ===== Mobile responsive pass ===== */
+/* grid children never wider than the screen */
+.cta2 .wrap > *,.contact-v2 .wrap > *,.intro .wrap > *,.why .wrap > *,.g2-head > *,.field,.field-row > *{min-width:0}
+.field input,.field select,.field textarea{width:100%;max-width:100%}
+/* bigger tap area for slide bars */
+.bar{height:22px;background:transparent}
+.bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:rgba(255,255,255,.25)}
+.bar i{top:50%;bottom:auto;height:3px;margin-top:-1.5px}
+.s-link,.card-link,.link-arrow{padding-top:8px;padding-bottom:8px}
+@media (max-width:1024px){
+  .col-badge{left:0}
+  .about-v2 .col-badge{right:0}
+}
+@media (max-width:860px){
+  .svc-cards-inner{display:none}
+  .hero-v2 .hero-panel{max-width:420px}
+}
+@media (max-width:620px){
+  /* readable small labels */
+  .hero-call small,.nav-call small,.foot-contacts small,.cta2-row small,.c-addr small,.info-card small,.col-badge span{font-size:12px}
+  /* hero */
+  .hero-v2 h1{font-size:clamp(34px,10vw,40px)}
+  .hero-v2 .eyebrow{font-size:11.5px;letter-spacing:.16em;line-height:1.6}
+  .hero-actions{gap:10px}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center}
+  .trust-pill{flex:1 1 auto;justify-content:center}
+  .hero-panel{margin-top:40px}
+  /* what we do boxes: compact 2 column grid */
+  .box-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .box{min-height:180px;padding:14px 12px}
+  .box-ic{top:12px;left:12px;width:40px;height:40px}
+  .box-ic svg{width:20px;height:20px}
+  .box h3{font-size:14px;line-height:1.3}
+  .box-more{display:none}
+  /* section spacing */
+  .boxes-head{margin-bottom:36px}
+  .why-intro p{margin-bottom:26px}
+  .tl-step p,.why-item p,.s-card p{font-size:14.5px}
+  .page-head .crumbs{margin-top:18px}
+  .c-row .card{padding:28px 22px}
+  .cta2-actions .btn{flex:1 1 auto;justify-content:center}
+  .foot-badges li{padding:7px 11px}
+}
+@media (max-width:340px){
+  .wrap{width:calc(100% - 28px)}
+  .box-grid{grid-template-columns:1fr}
+  .box{min-height:160px}
+  .hero-v2 h1{font-size:32px}
+  .trust-pill{width:100%}
+  .cta2-card,.contact-v2 .form{padding:24px 16px}
+}
+@media (min-width:621px) and (max-width:1024px){
+  .hero-trust .hero-call{margin-right:0}
+  .box{min-height:240px}
+  .why-grid{grid-template-columns:1fr 1fr}
+}
+.foot-contacts small,.nav-call small,.hero-call small{font-size:12px}
+@media (max-width:620px){.hero-v2 .eyebrow{font-size:12px}}
+@media (max-width:1024px){.hero-v2 .hero-panel{margin-top:70px}}
+@media (max-width:620px){.hero-v2 .hero-panel{margin-top:64px}}
