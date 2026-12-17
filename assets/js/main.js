@@ -137,6 +137,20 @@
     var auto = !reduce && setInterval(function () { if (!track.matches(':hover')) next && next.click(); }, 5000);
   }
 
+  // Services scrollspy
+  var blocks = document.querySelectorAll('.svc-block');
+  if (blocks.length && 'IntersectionObserver' in window) {
+    var sideLinks = document.querySelectorAll('.sd-nav a, .svc-jump a');
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          sideLinks.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id); });
+        }
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    blocks.forEach(function (b) { spy.observe(b); });
+  }
+
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
 
