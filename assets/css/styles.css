@@ -379,3 +379,8 @@ html,body{overflow-x:hidden}
   .hero-strip strong{font-size:14px;line-height:1.3}
   .hero-strip small{font-size:12px}
 }
+/* layer order: photo, overlay, content */
+.hero > img,.page-head > img,.band > img{z-index:0}
+.hero::before,.page-head::before,.band::before{z-index:1}
+.hero-content,.hero-strip,.page-head .wrap,.band .wrap{z-index:2}
+.hero-content,.page-head .wrap,.band .wrap{position:relative}
