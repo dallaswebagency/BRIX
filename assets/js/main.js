@@ -70,6 +70,44 @@
     e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
 
+  // Hero slideshow + rotating word
+  var slides = document.querySelectorAll('.hero-v2 .slide');
+  var bars = document.querySelectorAll('.hero-v2 .bar');
+  var words = document.querySelectorAll('.hero-v2 .rot-word');
+  var rot = document.querySelector('.rotator');
+  var fitRot = function () {
+    if (!rot) return;
+    var a = rot.querySelector('.rot-word.in');
+    if (a) rot.style.width = a.scrollWidth + 'px';
+  };
+  fitRot();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRot);
+  window.addEventListener('resize', fitRot);
+  if (slides.length > 1) {
+    var cur = 0, timer;
+    var show = function (n) {
+      var prev = cur;
+      cur = (n + slides.length) % slides.length;
+      if (prev === cur) return;
+      slides[prev].classList.remove('active');
+      slides[cur].classList.add('active');
+      bars.forEach(function (b, i) {
+        b.classList.toggle('active', i === cur);
+        var bi = b.querySelector('i'); if (bi) { bi.style.animation = 'none'; void bi.offsetWidth; bi.style.animation = ''; }
+      });
+      if (words.length) {
+        words[prev % words.length].classList.remove('in');
+        words[prev % words.length].classList.add('out');
+        var w = words[cur % words.length];
+        w.classList.remove('out'); void w.offsetWidth; w.classList.add('in'); fitRot();
+        setTimeout(function () { words[prev % words.length].classList.remove('out'); }, 650);
+      }
+    };
+    var start = function () { clearInterval(timer); if (!reduce) timer = setInterval(function () { show(cur + 1); }, 6000); };
+    bars.forEach(function (b, i) { b.addEventListener('click', function () { show(i); start(); }); });
+    start();
+  }
+
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
 
